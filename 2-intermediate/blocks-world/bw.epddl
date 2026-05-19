@@ -1,0 +1,47 @@
+;; DOMAIN
+;; Blocks World
+;;
+;; DESCRIPTION
+;; ...
+;;
+;; ACTIONS
+;;  - move (public-ontic)
+;;
+
+(define (domain blocks-world)
+    (:requirements :pal :typing :lists :partial-observability :ontic-actions)
+
+    (:action-type-libraries intermediate)
+
+    (:types block column)
+
+    (:predicates
+        (on ?b - block ?x - object)
+        (clear ?x - object)
+    )
+
+    (:constants Robot - agent)
+
+    ;--------------------MOVE------------------
+
+    (:event e-move
+        :parameters (?b - block ?x ?y - object)
+        :precondition (and
+            (on ?b ?x)
+            (clear ?b)
+            (clear ?y)
+        )
+        :effects (:and
+            (on ?b ?y)
+            (clear ?x)
+            (not (on ?b ?x))
+            (not (clear ?y))
+        )
+    )
+
+    (:action move
+        :parameters (?b - block ?x ?y - object)
+        :action-type (public-ontic (e-move ?b ?x ?y))
+        :observability-conditions (Robot Fully)
+    )
+)

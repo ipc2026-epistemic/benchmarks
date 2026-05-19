@@ -186,8 +186,8 @@
             (:and
                 (?i Fully)
                 (:forall (?j - agent | (/= ?i ?j))
-                    (?j
-                        ; Agents that are in the same room as ?i's, or in a contiguous room, will hear what is announced
+                    (?j ; Agents that are in the same room as ?i's, or in
+                        ; a contiguous room, will hear what is announced
                         (if (close ?i ?j)
                             Fully
                         else

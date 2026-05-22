@@ -5,43 +5,284 @@
 ;; ...
 ;;
 ;; ACTIONS
-;;  - move (public-ontic)
+;;  - move (private-ontic)
+;;  - focus (public-ontic)
+;;  - tell-block (private-announcement)
 ;;
 
 (define (domain blocks-world)
-    (:requirements :pal :typing :lists :partial-observability :ontic-actions)
-
-    (:action-type-libraries intermediate)
-
-    (:types block column)
-
-    (:predicates
-        (on ?b - block ?x - object)
-        (clear ?x - object)
+    (:requirements
+        :pal :typing :equality :lists :list-comprehensions :facts
+        :partial-observability :ontic-actions :conditional-effects
+        :general-preconditions :general-obs-conditions :negative-list-formulas
     )
 
-    (:constants Robot - agent)
+    (:action-type-libraries
+        intermediate
+    )
+
+    (:types
+        block table
+    )
+
+    (:predicates
+        (on ?b - block ?x - object)   ; (either block table)
+        (clear ?b - block)
+        (focused-on ?i - agent ?t - table)
+        (controls ?i - agent ?b - block)
+        (holds ?i - agent ?b - block)
+        ;; Facts
+        (:fact at ?i - agent ?t - table)        ; Whether agent ?i is at table ?t
+        (:fact fixed ?b - block)                ; Whether block ?b can be swapped between tables
+    )
+
+    (:event nil)
+
 
     ;--------------------MOVE------------------
 
     (:event e-move
-        :parameters (?b - block ?x ?y - object)
-        :precondition (and
-            (on ?b ?x)
-            (clear ?b)
-            (clear ?y)
-        )
-        :effects (:and
-            (on ?b ?y)
-            (clear ?x)
-            (not (on ?b ?x))
-            (not (clear ?y))
-        )
+        :parameters
+            (?i - agent
+             ?b - block
+             ?x ?y - object )
+        :precondition
+            (and
+                ; 1.
+                (on ?b ?x)                              ; ?b must be on top of ?x,
+                (clear ?b)                              ; ?b must be clear, and
+                (forall (?b2 - block | (= ?b2 ?y))      ; if ?y is a block, then ?y must be clear
+                    (and                                ; and ?i must control it, and...
+                        (clear ?b2)
+                        (controls ?i ?b2) ))
+                (controls ?i ?b)                        ; ... ?i must control ?b
+                ; 2.
+                (forall (?j - agent)                    ; There must be no agent that is holding
+                    (not (holds ?j ?b)) )               ; the block
+                ; 3.
+                (forall (?t - table | (at ?i ?t))
+                    (and
+                        (focused-on ?i ?t)              ; ?i must be focused at its own table
+                        (forall (?j - agent)            ; and all agents that are focused on
+                            (imply                      ; ?i's table must believe that ?b is on
+                                (focused-on ?j ?t)      ; ?x and that block ?b is clear
+                                (<?j>
+                                    (and
+                                        (on ?b ?x)
+                                        (clear ?b) ))))))
+                ; 4.
+                (forall (?b2 - block | (= ?b2 ?y))      ; If ?y is a block, all agents that are
+                    (forall (?t - table | (at ?i ?t))   ; focused on ?i's table must believe
+                        (forall (?j - agent)            ; that ?y is clear
+                            (imply
+                                (focused-on ?j ?t)
+                                (<?j> (clear ?b2)) ))))
+                ; 5.
+                (forall (?t - table |                   ; If either ?x or ?y is a table, then ?x or
+                            (or                         ; ?y must be the table where agent ?i is at
+                                (= ?t ?x)
+                                (= ?t ?y) ))
+                    (at ?i ?t) ))
+        :effects
+            (:and
+                (on ?b ?y)                              ; ?b is moved on ?y, and it is no longer
+                (not (on ?b ?x))                        ; on top of ?x.
+                (:forall (?b2 - block | (= ?b2 ?x))     ; If ?x is a block, we set it to clear.
+                    (clear ?b2) )                       ; 
+                (:forall (?b2 - block | (= ?b2 ?y))     ; Similarly, if ?y is a block, we set it
+                    (not (clear ?b2)) ))                ; to non clear.
     )
 
     (:action move
-        :parameters (?b - block ?x ?y - object)
-        :action-type (public-ontic (e-move ?b ?x ?y))
-        :observability-conditions (Robot Fully)
+        :parameters
+            (?i - agent
+             ?b - block
+             ?x ?y - object |
+                (and
+                    (/= ?b ?x)
+                    (/= ?b ?y)
+                    (/= ?x ?y) ))
+        :action-type
+            (private-ontic
+                (e-move ?i ?b ?x ?y)
+                (nil) )
+        :observability-conditions
+            (:and
+                (?i Fully)
+                (:forall (?j - agent | (/= ?i ?j))
+                    (?j
+                        (if
+                            (forall (?t - table)
+                                (imply
+                                    (at ?i ?t)
+                                    (focused-on ?j ?t) ))
+                            Fully
+                        else
+                            Oblivious
+                        ))))
+    )
+
+
+    ;--------------------FOCUS------------------
+
+    (:event e-focus
+        :parameters (?i - agent ?t - table)
+        :precondition
+            (not (focused-on ?i ?t))
+        :effects
+            (:and
+                (focused-on ?i ?t)
+                (:forall (?t2 - table)
+                    (when
+                        (focused-on ?i ?t2)
+                        (not (focused-on ?i ?t2)) )))
+    )
+
+    (:action focus
+        :parameters (?i - agent ?t - table)
+        :action-type
+            (public-ontic
+                (e-focus ?i ?t) )
+        :observability-conditions
+            (default Fully)
+    )
+
+
+    ;-----------------TELL-BLOCK---------------
+
+    (:event e-tell-block
+        :parameters
+            (?i ?j - agent
+             ?b - block
+             ?x - object)
+        :precondition
+            (and
+                ([?i] (on ?b ?x))
+                (<?j> ([?i] (on ?b ?x))) )
+    )
+
+    (:action tell-block
+        :parameters
+            (?i ?j - agent
+             ?b - block
+             ?x - object |
+                (/= ?i ?j) )
+        :action-type
+            (private-announcement
+                (e-tell-block ?i ?j ?b ?x)
+                (nil) )
+        :observability-conditions
+            (:and
+                (?i Fully)
+                (?j Fully)
+                (default Oblivious) )
+    )
+
+
+    ;--------------------GIVE------------------
+
+    (:event e-give
+        :parameters
+            (?i ?j - agent
+             ?b - block
+             ?t - table)
+        :precondition
+            (and
+                (controls ?i ?b)                                ; Agent ?i must control block ?b, ?b
+                (on ?b ?t)                                      ; must be on top of ?t and  must be
+                (clear ?b)                                      ; clear, ?t must be ?i's table, both
+                (at ?i ?t)                                      ; ?i and ?j must be focused on ?t, and
+                (focused-on ?i ?t)                              ; all agents focused on ?t must consider
+                (focused-on ?j ?t)                              ; to be possible that ?i controls ?b,
+                (forall (?k - agent)                            ; that ?b is on top of ?t, and that ?b
+                    (imply                                      ; is clear
+                        (focused-on ?k ?t)
+                        (<?k>
+                            (and
+                                (controls ?i ?b)
+                                (on ?b ?t)
+                                (clear ?b) )))))
+        :effects
+            (:and
+                (not (on ?b ?t))
+                (controls ?j ?b)
+                (not (controls ?i ?b))
+                (holds ?j ?b) )
+    )
+
+    (:action give
+        :parameters
+            (?i ?j - agent
+             ?b - block
+             ?t - table |
+                (and
+                    (/= ?i ?j)
+                    (not (fixed ?b)) ))
+        :action-type
+            (private-ontic
+                (e-give ?i ?j ?b ?t)
+                (nil) )
+        :observability-conditions
+            (:and
+                (?i Fully)
+                (?j Fully)
+                (:forall (?k - agent |
+                            (and
+                                (/= ?i ?k)
+                                (/= ?j ?k) ))
+                    (?k
+                        (if
+                            (focused-on ?k ?t)
+                            Fully
+                        else
+                            Oblivious
+                    ))))
+    )
+
+
+    ;--------------------PLACE------------------
+
+    (:event e-place
+        :parameters
+            (?i - agent
+             ?b - block
+             ?t - table)
+        :precondition
+            (and
+                (holds ?i ?b)                               ; Agent ?i must hold block ?b, ?t must
+                (at ?i ?t)                                  ; be ?i's table and the agent must be
+                (focused-on ?i ?t)                          ; focused on its own table.
+                (forall (?j - agent)                        ; All agents that are focused on ?t
+                    (imply                                  ; must consider to be possible that
+                        (focused-on ?j ?t)                  ; ?i holds block ?b
+                        (<?j> (holds ?i ?b)) )))
+        :effects
+            (:and
+                (not (holds ?i ?b))                     ; Agent ?i no longer holds block ?b, which
+                (on ?b ?t) )                            ; now is on top of ?t.
+    )
+
+    (:action place
+        :parameters
+            (?i - agent
+             ?b - block
+             ?t - table |
+                (not (fixed ?b)) )
+        :action-type
+            (private-ontic
+                (e-place ?i ?b ?t)
+                (nil) )
+        :observability-conditions
+            (:and
+                (?i Fully)
+                (:forall (?j - agent |
+                            (/= ?i ?j) )
+                    (?j
+                        (if
+                            (focused-on ?j ?t)
+                            Fully
+                        else
+                            Oblivious
+                    ))))
     )
 )

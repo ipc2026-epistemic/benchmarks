@@ -1,29 +1,143 @@
-;; Solution:
-;;   0. move_b3_c2_b4
-;;   1. move_b2_b1_c2
-;;   2. move_b3_b4_b2
-;;   3. move_b4_c3_b1
-
 (define (problem bw-1)
     (:domain blocks-world)
 
-    (:requirements :finitary-S5-theories :typing :lists)
+    (:requirements
+        :finitary-S5-theories :typing :equality
+        :lists :list-comprehensions :facts
+        :negative-goals :modal-goals :disjunctive-list-formulas
+    )
 
     (:objects
-        b1 b2 b3 b4 - block
-        c1 c2 c3    - column
-    )
-    
-    (:init
-        :worlds (w)
-        :relations (Robot (w w))
-        :labels (w (:and
-            (on b1 c1) (on b2 b1) (on b3 c2) (on b4 c3)
-            (clear b2) (clear b3) (clear b4)))
-        :designated (w)
+        t1 t2          - table
+        b1 b2 b3; b4 b5
+        ;b6 b7 b8 b9 b10
+        - block
     )
 
-    (:goal
-        (and (on b4 b1) (on b3 b2))
+    (:agents
+        A B C
     )
+
+    (:facts-init
+        (at A t1) (at B t2)
+        ; (fixed b2) (fixed b3) (fixed b4)
+    )
+
+    ;; (:init
+    ;;     (:and
+    ;;         (on b1 t1) (on b2 b1) (on b3 t1)
+    ;;         (clear b2) (clear b3)
+    ;;         (focused-on A t1) (focused-on B t2) (focused-on C t1)
+    ;;         (controls A b1) (controls A b2) (controls A b3)
+    ;;         ;; Agents commonly know that:
+    ;;         ([C. All]
+    ;;             (and
+    ;;                 ; 1. Agents A and B are focused on tables 1 and 2, respectively
+    ;;                 (focused-on A t1) (focused-on B t2) (focused-on C t1)
+    ;;                 ; 2. Agent A controls blocks b1 and b2
+    ;;                 (controls A b1) (controls A b2) (controls A b3)
+    ;;                 ; 3. No agent is holding any block
+    ;;                 (forall (?i - agent ?b - block)
+    ;;                     (not (holds ?i ?b)) )
+    ;;                 ; 4. The blocks are in one of these configurations:
+    ;;                 (or
+    ;;                     (and (on b1 t1) (on b2 t1) (on b3 t1) (clear b1) (clear b2) (clear b3))
+    ;;                     (and (on b1 t1) (on b2 b1) (on b3 t1) (clear b2) (clear b3))
+    ;;                     (and (on b1 b2) (on b2 t1) (on b3 t1) (clear b1) (clear b3)) )))
+    ;;         ;; Agents commonly know that A knows the configuration of
+    ;;         ;; the first table
+    ;;         (:forall (?b - block ?x - object |
+    ;;                     (and
+    ;;                         (/= ?b ?x)
+    ;;                         (or (= ?b b1) (= ?b b2) (= ?b b3))
+    ;;                         (or (= ?x b1) (= ?x b2) (= ?x t1)) ))
+    ;;             ([C. All] ([Kw. A] (on ?b ?x))) )
+    ;;         (:forall (?b - block |
+    ;;                     (or (= ?b b1) (= ?b b2) (= ?b b3)) )
+    ;;             ([C. All] ([Kw. A] (clear ?b))) )
+    ;;         ;; Agents commonly know that blocks can not be on top of themselves
+    ;;         ([C. All]
+    ;;             (forall (?b - block)
+    ;;                 (not (on ?b ?b)) ))
+    ;;         ;; Agents commonly know that blocks can be on top of only
+    ;;         ;; one block/table
+    ;;         ([C. All]
+    ;;             (forall (?b - block ?x ?y - object |
+    ;;                         (and
+    ;;                             (/= ?b ?x)
+    ;;                             (/= ?b ?y)
+    ;;                             (/= ?x ?y) ))
+    ;;                 (imply
+    ;;                     (on ?b ?x)
+    ;;                     (not (on ?b ?y)) )))
+    ;;         ;; Agents commonly know that blocks can be on top of only
+    ;;         ;; one block/table 
+    ;;         ([C. All]
+    ;;             (forall (?b1 ?b2 ?b3 - block |
+    ;;                         (and
+    ;;                             (/= ?b1 ?b2)
+    ;;                             (/= ?b1 ?b2)
+    ;;                             (/= ?b2 ?b3) ))
+    ;;                 (imply
+    ;;                     (on ?b1 ?b3)
+    ;;                     (not (on ?b2 ?b3)) )))
+    ;;         ;; Agents commonly know that clear blocks have no blocks
+    ;;         ;; on top of them
+    ;;         ([C. All]
+    ;;             (forall (?b1 ?b2 - block)
+    ;;                 (imply
+    ;;                     (clear ?b2)
+    ;;                     (not (on ?b1 ?b2)) )))
+    ;;         ;; Agents commonly know that each agent can be focused on
+    ;;         ;; one table at a time
+    ;;         ([C. All]
+    ;;             (forall (?i - agent ?t1 ?t2 - table |
+    ;;                         (/= ?t1 ?t2))
+    ;;                 (imply
+    ;;                     (focused-on ?i ?t1)
+    ;;                     (not (focused-on ?i ?t2)) )))
+    ;;         ;; Agents commonly know that each block can be controlled
+    ;;         ;; by one agent at a time
+    ;;         ([C. All]
+    ;;             (forall (?i ?j - agent ?b - block |
+    ;;                         (/= ?i ?j))
+    ;;                 (imply
+    ;;                     (controls ?i ?b)
+    ;;                     (not (controls ?j ?b)) )))
+    ;;     )
+    ;; )
+
+    (:init
+        :worlds
+            (w1 w2 w3)
+        :relations
+            (A (:forall (?w      - world) (?w  ?w ))
+             B (:forall (?w1 ?w2 - world) (?w1 ?w2))
+             C (:forall (?w1 ?w2 - world) (?w1 ?w2)) )
+        :labels
+            (w1
+                (:and
+                    (focused-on A t1) (focused-on B t2) (focused-on C t1)
+                    (controls A b1) (controls A b2) (controls A b3)
+                    (on b1 t1) (on b2 b1) (on b3 t1) (clear b2) (clear b3) )
+             w2
+                (:and
+                    (focused-on A t1) (focused-on B t2) (focused-on C t1)
+                    (controls A b1) (controls A b2) (controls A b3)
+                    (on b1 t1) (on b2 t1) (on b3 t1) (clear b1) (clear b2) (clear b3) )
+             w3
+                (:and
+                    (focused-on A t1) (focused-on B t2) (focused-on C t1)
+                    (controls A b1) (controls A b2) (controls A b3)
+                    (on b1 b2) (on b2 t1) (on b3 t1) (clear b1) (clear b3) ))
+        :designated (w1)
+    )
+
+    (:goal (and
+        ; (not (on b6 t2))        ;; Forcing swaps
+        ; (on b4 b1) (on b3 b2)
+        ([B] (on b1 b2))
+        ([C] (on b2 b1))
+        (on b3 t2)
+    ))
 )

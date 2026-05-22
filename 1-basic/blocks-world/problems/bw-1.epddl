@@ -1,7 +1,10 @@
 ;; Solution:
-;;   0. move_b2_b1_t
-;;   1. move_b3_t_b2
-;;   2. move_b4_t_b1
+;;   0. unstack_b2_b1
+;;   1. put-down_b2
+;;   2. pick-up_b4
+;;   3. stack_b4_b1
+;;   4. pick-up_b3
+;;   5. stack_b3_b2
 
 (define (problem bw-1)
     (:domain blocks-world)
@@ -15,15 +18,22 @@
     )
     
     (:init
-        :worlds (w)
-        :relations (Robot (w w))
-        :labels (w (:and
-            (on b1 t) (on b2 b1) (on b3 t) (on b4 t)
-            (clear b2) (clear b3) (clear b4)))
+        :worlds
+            (w)
+        :relations
+            (Robot (w w))
+        :labels
+            (w
+                (:and
+                    (on-table b1) (on-table b3) (on-table b4) (on b2 b1)
+                    (clear b2) (clear b3) (clear b4)
+                    (arm-empty)) )
         :designated (w)
     )
 
     (:goal
-        (and (on b4 b1) (on b3 b2))
+        (and
+            (on b4 b1)
+            (on b3 b2) )
     )
 )

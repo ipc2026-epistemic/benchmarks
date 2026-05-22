@@ -1,3 +1,14 @@
+;; Solution:
+;;   0. move_A_b2_b1_b3
+;;   1. move_A_b1_t1_b2
+;;   2. tell-block_A_B_b1_b2
+;;   3. move_A_b1_b2_t1
+;;   4. move_A_b2_b3_b1
+;;   5. focus_B_t1
+;;   6. give_A_B_b3_t1
+;;   7. focus_B_t2
+;;   8. place_B_b3_t2
+
 (define (problem bw-1)
     (:domain blocks-world)
 
@@ -133,11 +144,10 @@
         :designated (w1)
     )
 
-    (:goal (and
-        ; (not (on b6 t2))        ;; Forcing swaps
-        ; (on b4 b1) (on b3 b2)
-        ([B] (on b1 b2))
-        ([C] (on b2 b1))
-        (on b3 t2)
-    ))
+    (:goal
+        (and
+            ([B] (on b1 b2))
+            ([C] (on b2 b1))
+            (on b3 t2) )
+    )
 )

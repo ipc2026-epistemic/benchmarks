@@ -1,24 +1,24 @@
 ;; Solution:
-;;   0. move_b3_c2_b4
-;;   1. move_b2_b1_c2
-;;   2. move_b3_b4_b2
-;;   3. move_b4_c3_b1
+;;   0. move_b2_b1_t
+;;   1. move_b3_t_b2
+;;   2. move_b4_t_b1
 
 (define (problem bw-1)
     (:domain blocks-world)
 
-    (:requirements :finitary-S5-theories :typing :lists)
+    (:requirements
+        :finitary-S5-theories :typing :lists
+    )
 
     (:objects
         b1 b2 b3 b4 - block
-        c1 c2 c3    - column
     )
     
     (:init
         :worlds (w)
         :relations (Robot (w w))
         :labels (w (:and
-            (on b1 c1) (on b2 b1) (on b3 c2) (on b4 c3)
+            (on b1 t) (on b2 b1) (on b3 t) (on b4 t)
             (clear b2) (clear b3) (clear b4)))
         :designated (w)
     )

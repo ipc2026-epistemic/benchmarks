@@ -26,27 +26,40 @@
     (:init
         (:and
             ; Actual configuration
-            (has A n3) (has B n4) (has C n5)
+            (has A n3)
+            (has B n4)
+            (has C n5)
             ; The numbers are consecutive + symmetry breaking
             ([C. All] (and
-                (exists (?i1 ?i2 ?i3 - agent ?n1 ?n2 ?n3 - number |
+                (exists (?i1 ?i2 ?i3 - agent
+                         ?n1 ?n2 ?n3 - number |
+                            (and
+                                (/= ?i1 ?i2)
+                                (/= ?i1 ?i3)
+                                (/= ?i2 ?i3)
+                                (assignable ?i1 ?n1)
+                                (assignable ?i2 ?n2)
+                                (assignable ?i3 ?n3)
+                                (consecutive ?n1 ?n2)
+                                (consecutive ?n2 ?n3)))
                     (and
-                        (/= ?i1 ?i2) (/= ?i1 ?i3) (/= ?i2 ?i3)
-                        (assignable ?i1 ?n1) (assignable ?i2 ?n2) (assignable ?i3 ?n3)
-                        (consecutive ?n1 ?n2) (consecutive ?n2 ?n3)))
-                    (and (has ?i1 ?n1) (has ?i2 ?n2) (has ?i3 ?n3))
-                )
-            ))
+                        (has ?i1 ?n1)
+                        (has ?i2 ?n2)
+                        (has ?i3 ?n3) ))))
             ; Agents have at most one number
             ([C. All]
-                (forall (?i - agent ?m ?n - number | (/= ?m ?n))
-                    (imply (has ?i ?m) (not (has ?i ?n)))
-                ))
+                (forall (?i - agent
+                         ?m ?n - number |
+                            (/= ?m ?n))
+                    (imply
+                        (has ?i ?m)
+                        (not (has ?i ?n)) )))
             ; Agents know their number
-            (:forall (?i - agent ?n - number)
+            (:forall (?i - agent
+                      ?n - number)
                 ([C. All]
-                    ([Kw. ?i] (has ?i ?n)) ))
-        ))
+                    ([Kw. ?i] (has ?i ?n)) )))
+    )
 
     (:goal
         (and

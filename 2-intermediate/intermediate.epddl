@@ -5,6 +5,7 @@
         :KD45-frames :negative-list-formulas
     )
 
+
     ;--------------------ONTIC------------------
 
     (:action-type public-ontic
@@ -24,6 +25,7 @@
         :conditions (?pos (:non-trivial-postconditions)
                      ?nil (:trivial-event) )
     )
+
 
     ;--------------------SENSING------------------
 
@@ -71,6 +73,7 @@
                      ?neg (:trivial-postconditions)
                      ?nil (:trivial-event) )
     )
+
 
     ;--------------------ANNOUNCEMENT------------------
 

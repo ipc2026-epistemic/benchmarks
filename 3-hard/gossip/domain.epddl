@@ -7,6 +7,8 @@
 ;; ACTIONS
 ;;  - tell (private-announcement)
 ;;  - lie (private-deception)
+;;  - give-earpiece (private-ontic)
+;;  - catch (private-2x-deception)
 ;;
 
 
@@ -23,9 +25,7 @@
     )
 
     (:types
-        normal-agent - agent
-        detective - agent
-        impostor - agent
+        normal-agent detective impostor - agent
     )
 
     (:predicates

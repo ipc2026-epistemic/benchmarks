@@ -1,10 +1,9 @@
 ;; Solution:
-;;  0. tell_C_B
-;;  1. tell_B_C
-;;  2. tell_C_A
-;;  3. tell_B_A
-;;  4. tell_A_C
-;;  5. tell_A_B
+;;  0. give-earpiece_D_B
+;;  1. lie_I_A
+;;  2. give-earpiece_D_A
+;;  3. lie_I_B
+;;  4. catch_D_I
 
 (define (problem gos-1)
     (:domain gossip)

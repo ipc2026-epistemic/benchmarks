@@ -1,1 +1,0 @@
-state update s0 sense_task1 sche_task1 sta_task1 obs-c_task1 val_task1 rep_task1_tenant1 sense_task2 sche_task2 sta_task2 obs-c_task2 val_task2 --export instances/ --all

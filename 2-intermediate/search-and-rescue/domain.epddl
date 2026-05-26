@@ -38,7 +38,7 @@
     ;; Static/common facts
     (:fact adjacent ?from ?to - location)
     ;;(:fact visible-from ?obs - location ?target - location)
-    (:fact is-drone ?a - agent)
+    (:fact is-drone ?d - agent)
     (:fact is-ambulance ?a - agent)
     (:fact is-firefighter ?f - agent)
   )
@@ -274,17 +274,6 @@
     :effects (:and
       (not (fire-at ?l))
     )
-  )
-
-  (:event e-extinguish-fail
-    :parameters (?f - agent ?l - location)
-    :precondition (and
-      (at ?f ?l)
-      (fire-at ?l)
-      ([?f] (fire-at ?l))
-      (is-firefighter ?f)
-    )
-    :effects ()
   )
   
   (:action publicly-extinguish-fire

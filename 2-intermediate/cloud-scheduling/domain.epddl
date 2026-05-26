@@ -27,6 +27,7 @@
         :modal-preconditions
         :negative-preconditions
         :knowing-whether
+        :facts
         :lists
         :list-comprehensions
         :equality
@@ -39,7 +40,6 @@
 
     (:predicates
         (submitted   ?t - task)             ;; task is in the system
-        (owner       ?t - task ?i - agent)  ;; agent ?i submitted task ?t
         (size-large  ?t - task)             ;; workload >= threshold (set by world)
         (scheduled   ?t - task)             ;; admitted to execution queue
         (executing   ?t - task)             ;; currently running
@@ -47,6 +47,9 @@
         (failed      ?t - task)             ;; terminated with failure
         (rescheduled ?t - task)             ;; failure recovery attempted (at most once)
         (validated   ?t - task)             ;; reporter has certified completion
+
+        (:fact owner ?t - task ?i - agent)  ;; agent ?i submitted task ?t
+
     )
 
     ;; Shared null event used by all private action types
@@ -82,11 +85,8 @@
 
     (:action sense-workload
         :parameters (?t - task)
-        :action-type (private-sensing (e-sense-large ?t) (e-sense-small ?t) (nil))
-        :observability-conditions
-            (:and
-                (scheduler Fully)
-                (default   Oblivious))
+        :action-type (public-sensing (e-sense-large ?t) (e-sense-small ?t))
+        :observability-conditions (default Fully)
     )
 
     ;; ***************************************************************************************
@@ -290,14 +290,17 @@
     (:event e-report
         :parameters (?t - task ?tn - agent)
         :precondition (and
-            (validated  ?t)
-            (owner      ?t ?tn)
-            (<Kw. ?tn> (completed ?t)))
+            (validated ?t)
+            (owner      ?t ?tn))
+        :effects (:and
+                    (completed ?t)
+                    (validated ?t)
+                 )
     )
 
     (:action report-to-tenant
-        :parameters (?t - task ?tn - agent)
-        :action-type (private-announcement (e-report ?t ?tn) (nil))
+        :parameters (?t - task ?tn - agent | (/= ?tn scheduler))
+        :action-type (private-ontic (e-report ?t ?tn) (nil))
         :observability-conditions
             (:and
                 (reporter Fully)

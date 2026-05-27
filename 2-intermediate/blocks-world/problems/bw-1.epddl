@@ -42,14 +42,14 @@
     ;;         (on b1 t1) (on b2 b1) (on b3 t1)
     ;;         (clear b2) (clear b3)
     ;;         (focused-on A t1) (focused-on B t2) (focused-on C t1)
-    ;;         (controls A b1) (controls A b2) (controls A b3)
+    ;;         (can-move A b1) (can-move A b2) (can-move A b3)
     ;;         ;; Agents commonly know that:
     ;;         ([C. All]
     ;;             (and
     ;;                 ; 1. Agents A and B are focused on tables 1 and 2, respectively
     ;;                 (focused-on A t1) (focused-on B t2) (focused-on C t1)
-    ;;                 ; 2. Agent A controls blocks b1 and b2
-    ;;                 (controls A b1) (controls A b2) (controls A b3)
+    ;;                 ; 2. Agent A can-move blocks b1 and b2
+    ;;                 (can-move A b1) (can-move A b2) (can-move A b3)
     ;;                 ; 3. No agent is holding any block
     ;;                 (forall (?i - agent ?b - block)
     ;;                     (not (holds ?i ?b)) )
@@ -116,8 +116,8 @@
     ;;             (forall (?i ?j - agent ?b - block |
     ;;                         (/= ?i ?j))
     ;;                 (imply
-    ;;                     (controls ?i ?b)
-    ;;                     (not (controls ?j ?b)) )))
+    ;;                     (can-move ?i ?b)
+    ;;                     (not (can-move ?j ?b)) )))
     ;;     )
     ;; )
 
@@ -132,21 +132,21 @@
             (w1
                 (:and
                     (focused-on A A) (focused-on B B) (focused-on C A)
-                    (controls A b1) (controls A b2) (controls A b3)
+                    (can-move A b1) (can-move A b2) (can-move A b3)
                     (on-table b1 t1) (on b2 b1) (on-table b3 t1)
                     (clear b2) (clear b3)
                     (arm-empty A) (arm-empty B) (arm-empty C) )
              w2
                 (:and
                     (focused-on A A) (focused-on B B) (focused-on C A)
-                    (controls A b1) (controls A b2) (controls A b3)
+                    (can-move A b1) (can-move A b2) (can-move A b3)
                     (on-table b1 t1) (on-table b2 t1) (on-table b3 t1)
                     (clear b1) (clear b2) (clear b3)
                     (arm-empty A) (arm-empty B) (arm-empty C) )
              w3
                 (:and
                     (focused-on A A) (focused-on B B) (focused-on C A)
-                    (controls A b1) (controls A b2) (controls A b3)
+                    (can-move A b1) (can-move A b2) (can-move A b3)
                     (on b1 b2) (on-table b2 t1) (on-table b3 t1)
                     (clear b1) (clear b3)
                     (arm-empty A) (arm-empty B) (arm-empty C) ))

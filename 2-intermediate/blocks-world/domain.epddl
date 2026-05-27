@@ -30,16 +30,16 @@
     )
 
     (:predicates
-        (on ?b1 ?b2 - block)
-        (on-table ?b - block ?t - table)
-        (clear ?b - block)
-        (holding ?i - agent ?b - block)
-        (arm-empty ?i - agent)
-        (focused-on ?i ?j - agent)
-        (controls ?i - agent ?b - block)
+        (on          ?b1 ?b2 - block           )
+        (on-table    ?b      - block ?t - table)
+        (clear       ?b      - block           )
+        (holding     ?i      - agent ?b - block)
+        (arm-empty   ?i      - agent           )
+        (focused-on  ?i  ?j  - agent           )
+        (can-move    ?i      - agent ?b - block)
         ;; Facts
-        (:fact at ?i - agent ?t - table)        ; Whether agent ?i is at table ?t
-        (:fact fixed ?b - block)                ; Whether block ?b can be swapped between tables
+        (:fact at    ?i      - agent ?t - table)        ; Whether agent ?i is at table ?t
+        (:fact fixed ?b      - block           )        ; Whether block ?b can be swapped between tables
     )
 
     (:event nil)
@@ -79,7 +79,8 @@
         :parameters
             (?i - agent
              ?b - block
-             ?t - table)
+             ?t - table |
+                (at ?i ?t) )
         :action-type
             (private-ontic
                 (e-pick-up ?i ?b ?t)
@@ -122,7 +123,8 @@
         :parameters
             (?i - agent
              ?b - block
-             ?t - table)
+             ?t - table |
+                (at ?i ?t) )
         :action-type
             (private-ontic
                 (e-put-down ?i ?b ?t)
@@ -145,25 +147,25 @@
              ?b - block )
         :precondition
             (and
-                (controls ?i ?b)                                ; Agent ?i must control block ?b, ?b
+                (can-move ?i ?b)                                ; Agent ?i must control block ?b, ?b
                 (holding ?i ?b)                                ; must be on table ?t and  must be
                 (clear ?b)                                      ; clear, ?t must be ?i's table, both
                 ;; (at ?i ?t)                                      ; ?i and ?j must be focused on ?t, and
                 (focused-on ?i ?i)                              ; all agents focused on ?t must consider
-                (focused-on ?j ?i)                              ; to be possible that ?i controls ?b,
+                (focused-on ?j ?i)                              ; to be possible that ?i can-move ?b,
                 (forall (?k - agent)                            ; that ?b is on top of ?t, and that ?b
                     (imply                                      ; is clear
                         (focused-on ?k ?i)
                         (<?k>
                             (and
-                                (controls ?i ?b)
+                                (can-move ?i ?b)
                                 (holding ?i ?b)
                                 (clear ?b) )))))
         :effects
             (:and
                 (not (holding ?i ?b))
-                (controls ?j ?b)
-                (not (controls ?i ?b))
+                (can-move ?j ?b)
+                (not (can-move ?i ?b))
                 (holding ?j ?b) )
     )
 
@@ -202,8 +204,8 @@
             (and
                 (holding ?i ?b1)
                 (clear ?b2)
-                (controls ?i ?b1)
-                (controls ?i ?b2)
+                (can-move ?i ?b1)
+                (can-move ?i ?b2)
                 (focused-on ?i ?i)
                 (forall (?j - agent)
                     (imply
@@ -212,8 +214,8 @@
                             (and
                                 (holding ?i ?b1)
                                 (clear ?b2)
-                                (controls ?i ?b1)
-                                (controls ?i ?b2) )))))
+                                (can-move ?i ?b1)
+                                (can-move ?i ?b2) )))))
         :effects
             (:and
                 (not (holding ?i ?b1))
@@ -226,7 +228,8 @@
     (:action stack
         :parameters
             (?i - agent
-             ?b1 ?b2 - block)
+             ?b1 ?b2 - block |
+                (/= ?b1 ?b2) )
         :action-type
             (private-ontic
                 (e-stack ?i ?b1 ?b2)
@@ -252,8 +255,8 @@
                 (on ?b1 ?b2)
                 (clear ?b1)
                 (arm-empty ?i)
-                (controls ?i ?b1)
-                (controls ?i ?b2)
+                (can-move ?i ?b1)
+                (can-move ?i ?b2)
                 (focused-on ?i ?i)
                 (forall (?j - agent)
                     (imply
@@ -263,8 +266,8 @@
                                 (on ?b1 ?b2)
                                 (clear ?b1)
                                 (arm-empty ?i)
-                                (controls ?i ?b1)
-                                (controls ?i ?b2) )))))
+                                (can-move ?i ?b1)
+                                (can-move ?i ?b2) )))))
         :effects
             (:and
                 (holding ?i ?b1)
@@ -277,7 +280,8 @@
     (:action unstack
         :parameters
             (?i - agent
-             ?b1 ?b2 - block)
+             ?b1 ?b2 - block |
+                (/= ?b1 ?b2) )
         :action-type
             (private-ontic
                 (e-unstack ?i ?b1 ?b2)
@@ -302,7 +306,7 @@
         :effects
             (:and
                 (focused-on ?i ?j)
-                (:forall (?k - agent)
+                (:forall (?k - agent | (/= ?k ?j))
                     (when
                         (focused-on ?i ?k)
                         (not (focused-on ?i ?k)) )))

@@ -1,3 +1,9 @@
+;; Solution
+;;  1. idk_B_A
+;;  2. idk_A_B
+;;  3. idk_B_A
+
+
 (define (problem cn-2-7)    ;; 2 agents, N = 7
     (:domain consecutive-numbers)
 

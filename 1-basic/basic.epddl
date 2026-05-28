@@ -38,12 +38,11 @@
     ;--------------------ANNOUNCEMENT------------------
 
     (:action-type public-announcement
-        :events     (?pos ?neg)
+        :events     (?pos)
         :observability-types (Fully)
-        :relations  (Fully (:forall (?e - event) (?e ?e)))
+        :relations  (Fully (?pos ?pos))
         :designated (?pos)
-        :conditions (?pos (:trivial-postconditions)
-                     ?neg (:trivial-postconditions) )
+        :conditions (?pos (:trivial-postconditions) )
     )
 
     (:action-type semi-private-announcement

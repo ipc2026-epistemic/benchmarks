@@ -1,7 +1,9 @@
 ;; Solution
-;;  1. idk_B_A
-;;  2. idk_A_B
-;;  3. idk_B_A
+;;  1. idk_A_B_n6
+;;  2. idk_B_A_n5
+;;  3. idk_B_A_n1
+;;  4. idk_A_B_n2
+;;  5. idk_B_A_n3
 
 
 (define (problem cn-2-7)    ;; 2 agents, N = 7

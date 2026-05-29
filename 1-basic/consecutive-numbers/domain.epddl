@@ -28,15 +28,22 @@
     )
 
     (:event e-idk
-        :parameters (?i ?j - agent)
-        :precondition (forall (?n - number)
+        :parameters
+            (?i ?j - agent
+             ?n - number)
+        :precondition 
             (not ([?i] (has ?j ?n)))
-        )
     )
 
     (:action idk
-        :parameters (?i ?j - agent | (/= ?i ?j))
-        :action-type (public-announcement (e-idk ?i ?j) )
-        :observability-conditions (default Fully)
+        :parameters
+            (?i ?j - agent
+             ?n - number |
+                (/= ?i ?j) )
+        :action-type
+            (public-announcement
+                (e-idk ?i ?j ?n) )
+        :observability-conditions
+            (default Fully)
     )
 )

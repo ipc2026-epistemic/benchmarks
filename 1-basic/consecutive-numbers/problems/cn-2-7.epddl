@@ -34,26 +34,36 @@
         (:and
             ; Numbers assignment from agent B's perspective
             (has B n4)
-            ; A has an odd number, B has an even number and the numbers are consecutive
+            ; A and B have each an assignable number, and the numbers are consecutive
             ([C. All]
-                (exists (?i ?j - agent ?m ?n - number |
-                    (and
-                        (assignable ?i ?m) (assignable ?j ?n)
-                        (consecutive ?m ?n)
-                    ))
-                    (and (has ?i ?m) (has ?j ?n))
-                )
-            )
+                (and
+                    (exists (?i ?j - agent
+                             ?m ?n - number |
+                        (and
+                            (assignable ?i ?m)
+                            (assignable ?j ?n)
+                            (consecutive ?m ?n) ))
+                        (and
+                            (has ?i ?m)
+                            (has ?j ?n) ))
+                    (forall (?i - agent
+                             ?n - number |
+                                (not (assignable ?i ?n)) )
+                        (not (has ?i ?n)) )))
             ; Agents have at most one number
             ([C. All]
-                (forall (?i - agent ?m ?n - number | (/= ?m ?n))
-                    (imply (has ?i ?m) (not (has ?i ?n)))
-                ))
+                (forall (?i - agent
+                         ?m ?n - number |
+                            (/= ?m ?n))
+                    (imply
+                        (has ?i ?m)
+                        (not (has ?i ?n)) )))
             ; Agents know their number
-            (:forall (?i - agent ?n - number)
+            (:forall (?i - agent
+                      ?n - number)
                 ([C. All]
-                    ([Kw. ?i] (has ?i ?n)) ))
-        ))
+                    ([Kw. ?i] (has ?i ?n)) )))
+    )
 
     (:goal
         ([B] ([A] (has B n4)))

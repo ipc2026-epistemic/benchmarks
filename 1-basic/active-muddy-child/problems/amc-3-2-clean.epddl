@@ -1,4 +1,4 @@
-(define (problem amc-0)
+(define (problem amc-3-2-clean)  ;; 3 children; 2 are muddy; child 1 is not muddy
     (:domain active-muddy-child)
 
     (:requirements
@@ -7,14 +7,13 @@
     )
 
     (:agents
-        Child1
+        Child1 Child2 Child3
     )
 
     (:init
         (:and
-            ;; All children are muddy
-            (forall (?i - agent)
-                (muddy ?i) )
+            ;; Children 2 and 3 are muddy
+            (muddy Child2) (muddy Child3)
             ;; It is common knowledge that at least one child is muddy
             ([C. All]
                 (exists (?i - agent)

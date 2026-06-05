@@ -15,7 +15,7 @@
 ;;  14. stack_b9_b2
 
 
-(define (problem bw-1)
+(define (problem bw-10)
     (:domain blocks-world)
 
     (:requirements

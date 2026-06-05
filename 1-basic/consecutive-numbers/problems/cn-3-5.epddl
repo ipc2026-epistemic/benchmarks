@@ -1,4 +1,4 @@
-(define (problem cn-2-10)    ;; 2 agents, N = 10
+(define (problem cn-3-5)    ;; 3 agents, N = 5
     (:domain consecutive-numbers)
 
     (:requirements
@@ -7,37 +7,45 @@
     )
 
     (:objects
-        n0  n1  n2  n3  n4  n5 
-        n6  n7  n8  n9 n10  n11 - number
+        n0 n1 n2 n3 n4 n5 - number
     )
 
-    (:agents A B)
+    (:agents
+        A B C
+    )
 
     (:facts-init
-        (consecutive n0  n1 ) (consecutive n1  n2 ) (consecutive n2  n3 )
-        (consecutive n3  n4 ) (consecutive n4  n5 ) (consecutive n5  n6 )
-        (consecutive n6  n7 ) (consecutive n7  n8 ) (consecutive n8  n9 )
-        (consecutive n9  n10) (consecutive n10 n11)
-        (assignable A n1) (assignable A n3) (assignable A n5) (assignable A n7) (assignable A n9) (assignable A n11)
-        (assignable B n0) (assignable B n2) (assignable B n4) (assignable B n6) (assignable B n8) (assignable B n10)
+        (consecutive n0 n1) (consecutive n1 n2) (consecutive n2 n3)
+        (consecutive n3 n4) (consecutive n4 n5)
+        ;; Numbers assignable to A
+        (assignable A n0) (assignable A n3)
+        ;; Numbers assignable to B
+        (assignable B n1) (assignable B n4)
+        ;; Numbers assignable to C
+        (assignable C n2) (assignable C n5)
     )
 
     (:init
         (:and
-            ; Numbers assignment from agent B's perspective
+            ; Actual assignment
+            (has A n3)
             (has B n4)
+            (has C n5)
             ; A and B have each an assignable number, and the numbers are consecutive
             ([C. All]
                 (and
-                    (exists (?i ?j - agent
-                             ?m ?n - number |
+                    (exists (?i1 ?i2 ?i3 - agent
+                             ?n1 ?n2 ?n3 - number |
                         (and
-                            (assignable ?i ?m)
-                            (assignable ?j ?n)
-                            (consecutive ?m ?n) ))
+                            (assignable  ?i1 ?n1)
+                            (assignable  ?i2 ?n2)
+                            (assignable  ?i3 ?n3)
+                            (consecutive ?n1 ?n2)
+                            (consecutive ?n2 ?n3) ))
                         (and
-                            (has ?i ?m)
-                            (has ?j ?n) ))
+                            (has ?i1 ?n1)
+                            (has ?i2 ?n2)
+                            (has ?i3 ?n3) ))
                     (forall (?i - agent
                              ?n - number |
                                 (not (assignable ?i ?n)) )
@@ -58,6 +66,8 @@
     )
 
     (:goal
-        ([B] ([A] (has B n4)))
+        (and
+            ([B] ([All] (has B n4)))
+            ([C] ([All] (has C n5))) )
     )
 )

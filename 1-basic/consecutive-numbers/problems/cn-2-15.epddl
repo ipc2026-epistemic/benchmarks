@@ -1,35 +1,31 @@
-;; Solution
-;;  1. idk_A_B_n6
-;;  2. idk_B_A_n5
-;;  3. idk_B_A_n1
-;;  4. idk_A_B_n2
-;;  5. idk_B_A_n3
-
-
-(define (problem cn-2-7)    ;; 2 agents, N = 7
+(define (problem cn-2-15)    ;; 2 agents, N = 15
     (:domain consecutive-numbers)
 
     (:requirements
         :typing :equality :list-comprehensions :facts :finitary-S5-theories
-        :disjunctive-list-formulas :modal-goals
+        :negative-list-formulas :modal-goals
     )
 
     (:objects
-        n0 n1 n2 n3 n4 n5 n6 n7 - number
+        n0  n1  n2  n3  n4 
+        n5  n6  n7  n8  n9
+        n10 n11 n12 n13 n14 n15 - number
     )
 
     (:agents A B)
 
     (:facts-init
-        (consecutive n0 n1)
-        (consecutive n1 n2)
-        (consecutive n2 n3)
-        (consecutive n3 n4)
-        (consecutive n4 n5)
-        (consecutive n5 n6)
-        (consecutive n6 n7)
-        (assignable A n1) (assignable A n3) (assignable A n5) (assignable A n7)
-        (assignable B n0) (assignable B n2) (assignable B n4) (assignable B n6)
+        (consecutive n0  n1 ) (consecutive n1  n2 ) (consecutive n2  n3 )
+        (consecutive n3  n4 ) (consecutive n4  n5 ) (consecutive n5  n6 )
+        (consecutive n6  n7 ) (consecutive n7  n8 ) (consecutive n8  n9 )
+        (consecutive n9  n10) (consecutive n10 n11) (consecutive n11 n12)
+        (consecutive n12 n13) (consecutive n13 n14) (consecutive n14 n15)
+        ;; Numbers assignable to A
+        (assignable A n1 ) (assignable A n3 ) (assignable A n5 ) (assignable A n7 )
+        (assignable A n9 ) (assignable A n11) (assignable A n13) (assignable A n15)
+        ;; Numbers assignable to B
+        (assignable B n0 ) (assignable B n2 ) (assignable B n4 ) (assignable B n6 )
+        (assignable B n8 ) (assignable B n10) (assignable B n12) (assignable B n14)
     )
 
     (:init

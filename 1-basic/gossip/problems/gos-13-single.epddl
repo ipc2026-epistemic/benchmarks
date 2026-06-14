@@ -1,12 +1,4 @@
-;; Solution:
-;;  0. tell_C_B
-;;  1. tell_B_C
-;;  2. tell_C_A
-;;  3. tell_B_A
-;;  4. tell_A_C
-;;  5. tell_A_B
-
-(define (problem gos-3)
+(define (problem gos-13-single)  ;; 13 agents
     (:domain gossip)
 
     (:requirements
@@ -14,7 +6,7 @@
     )
 
     (:agents
-        A B C
+        A B C D E F G H I J K L M
     )
 
     (:init
@@ -28,6 +20,6 @@
 
     (:goal
         (forall (?i - agent)
-            ([Kw. All] (secret ?i)) )
+            ([Kw. A] (secret ?i)) )
     )
 )

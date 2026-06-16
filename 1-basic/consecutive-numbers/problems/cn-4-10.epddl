@@ -33,10 +33,10 @@
     (:init
         (:and
             ; Actual assignment
-            (has A n3)
-            (has B n4)
-            (has C n5)
-            (has D n6)
+            (has A n4)
+            (has B n5)
+            (has C n6)
+            (has D n7)
             ; A and B have each an assignable number, and the numbers are consecutive
             ([C. All]
                 (and

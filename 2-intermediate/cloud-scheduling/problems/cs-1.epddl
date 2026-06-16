@@ -54,45 +54,51 @@
     ;; INITIAL STATE  (finitary S5-theory)
     ;; ***************************************************************************************
     (:init
-        (:and
+        :worlds (w)
+        :relations ()
+        :labels ()
+        :designated (w)
+    )
+    ;; (:init
+    ;;     (:and
             
-            ;; Ontic world facts
+    ;;         ;; Ontic world facts
              
 
-            (submitted task1)
-            (submitted task2)
-            (submitted task3)
-            (submitted task4)
+    ;;         (submitted task1)
+    ;;         (submitted task2)
+    ;;         (submitted task3)
+    ;;         (submitted task4)
 
-            (owner task1 tenant1)
-            (owner task2 tenant1)
-            (owner task3 tenant2)
-            (owner task4 tenant2)
+    ;;         (owner task1 tenant1)
+    ;;         (owner task2 tenant1)
+    ;;         (owner task3 tenant2)
+    ;;         (owner task4 tenant2)
 
-            ;; True workload sizes (unknown to scheduler until it senses)
-            (size-large task2)
-            (size-large task3)
-            ;; task1 and task4 are small: (size-large task1/4) is false by CWA
+    ;;         ;; True workload sizes (unknown to scheduler until it senses)
+    ;;         (size-large task2)
+    ;;         (size-large task3)
+    ;;         ;; task1 and task4 are small: (size-large task1/4) is false by CWA
 
-            ;; ***************************************************************************************
-            ;; Common knowledge: all agents know tasks are submitted and owned
-            ;; (This is the SLA-level public information about the infrastructure)
-            ;; ***************************************************************************************
-            ([C. All]
-                (and
-                    (submitted task1) (submitted task2)
-                    (submitted task3) (submitted task4)
-                    (owner task1 tenant1) (owner task2 tenant1)
-                    (owner task3 tenant2) (owner task4 tenant2)))
+    ;;         ;; ***************************************************************************************
+    ;;         ;; Common knowledge: all agents know tasks are submitted and owned
+    ;;         ;; (This is the SLA-level public information about the infrastructure)
+    ;;         ;; ***************************************************************************************
+    ;;         ([C. All]
+    ;;             (and
+    ;;                 (submitted task1) (submitted task2)
+    ;;                 (submitted task3) (submitted task4)
+    ;;                 (owner task1 tenant1) (owner task2 tenant1)
+    ;;                 (owner task3 tenant2) (owner task4 tenant2)))
 
-            ;; ***************************************************************************************
-            ;; Scheduler's partial observability on workload sizes
-            ;; The scheduler does not know whether each task is large or small.
-            ;; After sense-workload fires (private-sensing), the scheduler will
-            ;; learn the truth values through the private-sensing action.
-            ;; ***************************************************************************************
-        )
-    )
+    ;;         ;; ***************************************************************************************
+    ;;         ;; Scheduler's partial observability on workload sizes
+    ;;         ;; The scheduler does not know whether each task is large or small.
+    ;;         ;; After sense-workload fires (private-sensing), the scheduler will
+    ;;         ;; learn the truth values through the private-sensing action.
+    ;;         ;; ***************************************************************************************
+    ;;     )
+    ;; )
 
     ;; ***************************************************************************************
     ;; GOAL

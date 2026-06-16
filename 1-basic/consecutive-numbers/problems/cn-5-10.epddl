@@ -35,11 +35,11 @@
     (:init
         (:and
             ; Actual assignment
-            (has A n3)
-            (has B n4)
-            (has C n5)
-            (has D n6)
-            (has E n7)
+            (has A n5)
+            (has B n6)
+            (has C n7)
+            (has D n8)
+            (has E n9)
             ; A and B have each an assignable number, and the numbers are consecutive
             ([C. All]
                 (and

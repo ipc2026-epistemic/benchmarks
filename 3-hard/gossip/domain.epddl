@@ -20,7 +20,6 @@
     )
 
     (:action-type-libraries
-        intermediate
         hard
     )
 

@@ -190,11 +190,11 @@
             ([C]
                 (and
                     (on b9 b8)
-                    (on-table b4 t3)))
+                    (on-table b4 t3) ))
             ([D]
                 (and
                     (on b10 b7)
-                    (on b5 b4)))
+                    (on b5 b4) ))
             ([E] ([B] (on-table b6 t1)))
         )
     )

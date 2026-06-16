@@ -1,4 +1,4 @@
-(define (problem cn-2-30)    ;; 2 agents, N = 30
+(define (problem cn-2-5)    ;; 2 agents, N = 5
     (:domain consecutive-numbers)
 
     (:requirements
@@ -7,37 +7,21 @@
     )
 
     (:objects
-        n0  n1  n2  n3  n4
-        n5  n6  n7  n8  n9
-        n10 n11 n12 n13 n14
-        n15 n16 n17 n18 n19
-        n20 n21 n22 n23 n24
-        n25 n26 n27 n28 n29 n30 - number
+        n0 n1 n2 n3 n4 n5 - number
     )
 
     (:agents A B)
 
     (:facts-init
-        (consecutive n0  n1 ) (consecutive n1  n2 ) (consecutive n2  n3 )
-        (consecutive n3  n4 ) (consecutive n4  n5 ) (consecutive n5  n6 )
-        (consecutive n6  n7 ) (consecutive n7  n8 ) (consecutive n8  n9 )
-        (consecutive n9  n10) (consecutive n10 n11) (consecutive n11 n12)
-        (consecutive n12 n13) (consecutive n13 n14) (consecutive n14 n15)
-        (consecutive n15 n16) (consecutive n16 n17) (consecutive n17 n18)
-        (consecutive n18 n19) (consecutive n19 n20) (consecutive n20 n21)
-        (consecutive n21 n22) (consecutive n22 n23) (consecutive n23 n24)
-        (consecutive n24 n25) (consecutive n25 n26) (consecutive n26 n27)
-        (consecutive n27 n28) (consecutive n28 n29) (consecutive n29 n30)
+        (consecutive n0 n1)
+        (consecutive n1 n2)
+        (consecutive n2 n3)
+        (consecutive n3 n4)
+        (consecutive n4 n5)
         ;; Numbers assignable to A
-        (assignable A n1 ) (assignable A n3 ) (assignable A n5 ) (assignable A n7 )
-        (assignable A n9 ) (assignable A n11) (assignable A n13) (assignable A n15)
-        (assignable A n17) (assignable A n19) (assignable A n21) (assignable A n23)
-        (assignable A n25) (assignable A n27) (assignable A n29)
+        (assignable A n1) (assignable A n3) (assignable A n5)
         ;; Numbers assignable to B
-        (assignable B n0 ) (assignable B n2 ) (assignable B n4 ) (assignable B n6 )
-        (assignable B n8 ) (assignable B n10) (assignable B n12) (assignable B n14)
-        (assignable B n16) (assignable B n18) (assignable B n20) (assignable B n22)
-        (assignable B n24) (assignable B n26) (assignable B n28) (assignable B n30)
+        (assignable B n0) (assignable B n2) (assignable B n4)
     )
 
     (:init

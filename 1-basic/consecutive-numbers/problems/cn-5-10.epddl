@@ -1,4 +1,4 @@
-(define (problem cn-4-15)    ;; 4 agents, N = 15
+(define (problem cn-5-10)    ;; 5 agents, N = 10
     (:domain consecutive-numbers)
 
     (:requirements
@@ -8,28 +8,28 @@
 
     (:objects
         n0  n1  n2  n3  n4
-        n5  n6  n7  n8  n9
-        n10 n11 n12 n13 n14 n15 - number
+        n5  n6  n7  n8  n9 n10 - number
     )
 
     (:agents
-        A B C D
+        A B C D E
     )
 
     (:facts-init
         (consecutive n0  n1 ) (consecutive n1  n2 ) (consecutive n2  n3 )
         (consecutive n3  n4 ) (consecutive n4  n5 ) (consecutive n5  n6 )
         (consecutive n6  n7 ) (consecutive n7  n8 ) (consecutive n8  n9 )
-        (consecutive n9  n10) (consecutive n10 n11) (consecutive n11 n12)
-        (consecutive n12 n13) (consecutive n13 n14) (consecutive n14 n15)
+        (consecutive n9  n10)
         ;; Numbers assignable to A
-        (assignable A n0 ) (assignable A n4 ) (assignable A n8 ) (assignable A n12)
+        (assignable A n0 ) (assignable A n5 ) (assignable A n10)
         ;; Numbers assignable to B
-        (assignable B n1 ) (assignable B n5 ) (assignable B n9 ) (assignable B n13)
+        (assignable B n1 ) (assignable B n6 )
         ;; Numbers assignable to C
-        (assignable C n2 ) (assignable C n6 ) (assignable C n10) (assignable C n14)
+        (assignable C n2 ) (assignable C n7 )
         ;; Numbers assignable to D
-        (assignable D n3 ) (assignable D n7 ) (assignable D n11) (assignable D n15)
+        (assignable D n3 ) (assignable D n8 )
+        ;; Numbers assignable to E
+        (assignable E n4 ) (assignable E n9 )
     )
 
     (:init
@@ -39,6 +39,7 @@
             (has B n4)
             (has C n5)
             (has D n6)
+            (has E n7)
             ; A and B have each an assignable number, and the numbers are consecutive
             ([C. All]
                 (and
@@ -77,6 +78,7 @@
         (and
             ([B] ([All] (has B n4)))
             ([C] ([All] (has C n5)))
-            ([D] ([All] (has D n6))) )
+            ([D] ([All] (has D n6)))
+            ([E] ([All] (has E n7))) )
     )
 )

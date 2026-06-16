@@ -26,13 +26,10 @@
     )
 
     (:goal
-        ;; It is common knowledge of all good agents that the impostor falsely believes that it has deceived everybody
-        ([C.
-            (:forall (?k - (either normal-agent detective)) (?k))
-         ]
-            (forall (?i - impostor ?j - (either normal-agent detective))
-                (and
-                    ([?j] (secret ?i))
-                    ([?i] ([?j] (not (secret ?i)))) )))
+        ;; The impostor falsely believes that it has deceived everybody, while everybody knows its real secret
+        (forall (?i - impostor ?j - (either normal-agent detective))
+            (and
+                ([?j] (secret ?i))
+                ([?i] ([?j] (not (secret ?i)))) ))
     )
 )

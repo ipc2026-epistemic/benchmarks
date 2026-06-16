@@ -167,29 +167,6 @@
         (e-announce-no-victim ?d ?l))
     :observability-conditions (default Fully)
   )
-
-  ;; Local announce victim: only agents in the same target location know the Fully content,
-  ;; agent in adjacent locations known Partially, other Oblivious
-  (:action local-announce-victim
-    :parameters (?d - agent ?l - location)
-    :action-type 
-      (quasi-private-announcement  
-        (e-announce-victim ?d ?l)
-        (e-announce-no-victim ?d ?l)
-        (nil))
-    :observability-conditions
-      (:forall (?a - agent)
-        (?a
-          (if (or (= ?a ?d) (at ?a ?l))
-            Fully
-          else-if (exists (?nei - location | (adjacent ?l ?nei)) (at ?a ?nei))
-            Partially
-          else
-            Oblivious
-          )
-        )
-      )
-  )
   
   ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
   ;; Publicly share confirmed fire information
@@ -215,51 +192,6 @@
     :observability-conditions (default Fully)
   )
 
-  (:action local-announce-fire
-    :parameters (?a - agent ?l - location)
-    :action-type 
-      (quasi-private-announcement 
-        (e-announce-fire ?a ?l)
-        (e-announce-no-fire ?a ?l)
-        (nil))
-    :observability-conditions
-      (:and
-        (?a Fully)
-        (default Partially)
-      )
-  )
-  (:action private-announce-fire
-    :parameters (?a - agent ?l - location)
-    :action-type 
-      (quasi-private-announcement 
-        (e-announce-fire ?a ?l)
-        (e-announce-no-fire ?a ?l)
-        (nil))
-    :observability-conditions
-      (:and
-        (?a Fully)
-        (default Oblivious)
-      )
-  )
-
-  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-  ;; Mark an area as searched once the drone knows whether there is a victim there
-
-  ;;(:event e-mark-searched
-  ;;  :parameters (?d - agent ?l - location)
-  ;;  :precondition (and
-  ;;    (not (searched ?l))
-  ;;    ([Kw. ?d] (victim-at ?l)))
-  ;;  :effects (:and
-  ;;    (searched ?l)
-  ;;  )
-  ;;)
-  ;;(:action mark-searched
-  ;;  :parameters (?d - agent ?l - location)
-  ;;  :action-type (public-ontic (e-mark-searched ?d ?l))
-  ;;  :observability-conditions (default Fully)
-  ;;)
-
   ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
   ;; Firefighters act only on believed/known confirmed fire
 
@@ -282,18 +214,6 @@
     :observability-conditions (default Fully)
   )
 
-  (:action privately-extinguish-fire
-    :parameters (?f - agent ?l - location | (is-firefighter ?f))
-    :action-type (private-ontic (e-extinguish ?f ?l) (nil))
-    :observability-conditions 
-      (:and
-        (?f Fully)
-        (default Oblivious)
-      )
-  )
-
-  
-  
 
   ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
   ;; Rescue

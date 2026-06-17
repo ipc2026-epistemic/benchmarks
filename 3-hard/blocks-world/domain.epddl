@@ -28,7 +28,7 @@
 
     (:types
         block table - object
-        clumsy-agent - agent
+        precise-agent clumsy-agent - agent
     )
 
     (:predicates
@@ -51,7 +51,7 @@
 
     (:event e-pick-up
         :parameters
-            (?i - agent
+            (?i - precise-agent
              ?b - block
              ?t - table)
         :precondition
@@ -79,7 +79,7 @@
 
     (:action pick-up
         :parameters
-            (?i - agent
+            (?i - precise-agent
              ?b - block
              ?t - table |
                 (at ?i ?t) )
@@ -101,7 +101,7 @@
 
     (:event e-put-down
         :parameters
-            (?i - agent
+            (?i - precise-agent
              ?b - block
              ?t - table)
         :precondition
@@ -123,7 +123,7 @@
 
     (:action put-down
         :parameters
-            (?i - agent
+            (?i - precise-agent
              ?b - block
              ?t - table |
                 (at ?i ?t) )
@@ -145,7 +145,8 @@
 
     (:event e-give
         :parameters
-            (?i ?j - agent
+            (?i - precise-agent
+             ?j - clumsy-agent
              ?b - block)
         :precondition
             (and
@@ -173,7 +174,8 @@
 
     (:action give
         :parameters
-            (?i ?j - agent
+            (?i - precise-agent
+             ?j - clumsy-agent
              ?b - block |
                 (and
                     (/= ?i ?j)
@@ -196,54 +198,54 @@
     )
 
 
-    ;--------------------STACK------------------
+    ;; ;--------------------STACK------------------
 
-    (:event e-stack
-        :parameters
-            (?i - agent
-             ?b1 ?b2 - block)
-        :precondition
-            (and
-                (holding ?i ?b1)
-                (clear ?b2)
-                (can-move ?i ?b1)
-                (can-move ?i ?b2)
-                (focused-on ?i ?i)
-                (forall (?j - agent)
-                    (imply
-                        (focused-on ?j ?i)
-                        (<?j>
-                            (and
-                                (holding ?i ?b1)
-                                (clear ?b2)
-                                (can-move ?i ?b1)
-                                (can-move ?i ?b2) )))))
-        :effects
-            (:and
-                (not (holding ?i ?b1))
-                (not (clear ?b2))
-                (clear ?b1)
-                (arm-empty ?i)
-                (on ?b1 ?b2) )
-    )
+    ;; (:event e-stack
+    ;;     :parameters
+    ;;         (?i - agent
+    ;;          ?b1 ?b2 - block)
+    ;;     :precondition
+    ;;         (and
+    ;;             (holding ?i ?b1)
+    ;;             (clear ?b2)
+    ;;             (can-move ?i ?b1)
+    ;;             (can-move ?i ?b2)
+    ;;             (focused-on ?i ?i)
+    ;;             (forall (?j - agent)
+    ;;                 (imply
+    ;;                     (focused-on ?j ?i)
+    ;;                     (<?j>
+    ;;                         (and
+    ;;                             (holding ?i ?b1)
+    ;;                             (clear ?b2)
+    ;;                             (can-move ?i ?b1)
+    ;;                             (can-move ?i ?b2) )))))
+    ;;     :effects
+    ;;         (:and
+    ;;             (not (holding ?i ?b1))
+    ;;             (not (clear ?b2))
+    ;;             (clear ?b1)
+    ;;             (arm-empty ?i)
+    ;;             (on ?b1 ?b2) )
+    ;; )
 
-    (:action stack
-        :parameters
-            (?i - agent
-             ?b1 ?b2 - block |
-                (/= ?b1 ?b2) )
-        :action-type
-            (private-ontic
-                (e-stack ?i ?b1 ?b2)
-                (nil) )
-        :observability-conditions
-            (:and
-                (?i Fully)
-                (:forall (?j - agent | (/= ?i ?j))
-                    (?j
-                        (if (focused-on ?j ?i) Fully) ))
-                (default Oblivious) )
-    )
+    ;; (:action stack
+    ;;     :parameters
+    ;;         (?i - agent
+    ;;          ?b1 ?b2 - block |
+    ;;             (/= ?b1 ?b2) )
+    ;;     :action-type
+    ;;         (private-ontic
+    ;;             (e-stack ?i ?b1 ?b2)
+    ;;             (nil) )
+    ;;     :observability-conditions
+    ;;         (:and
+    ;;             (?i Fully)
+    ;;             (:forall (?j - agent | (/= ?i ?j))
+    ;;                 (?j
+    ;;                     (if (focused-on ?j ?i) Fully) ))
+    ;;             (default Oblivious) )
+    ;; )
 
 
     ;----------------CLUMSY-STACK----------------
@@ -337,7 +339,7 @@
 
     (:event e-unstack
         :parameters
-            (?i - agent
+            (?i - precise-agent
              ?b1 ?b2 - block)
         :precondition
             (and
@@ -368,7 +370,7 @@
 
     (:action unstack
         :parameters
-            (?i - agent
+            (?i - precise-agent
              ?b1 ?b2 - block)
         :action-type
             (private-ontic

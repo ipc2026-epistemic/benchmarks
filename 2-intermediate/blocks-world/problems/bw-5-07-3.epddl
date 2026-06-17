@@ -1,4 +1,3 @@
-;; Random instance: 5 agents; 7 blocks; 3 tables; 4 worlds
 (define (problem bw-5-7-3)      ;; 5 agents; 7 blocks; 3 tables
     (:domain blocks-world)
 

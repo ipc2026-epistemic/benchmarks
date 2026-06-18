@@ -26,17 +26,15 @@
         (consecutive n15 n16) (consecutive n16 n17) (consecutive n17 n18)
         (consecutive n18 n19) (consecutive n19 n20)
         ;; Numbers assignable to A
-        (assignable A n0 ) (assignable A n4 ) (assignable A n8 ) (assignable A n12)
-        (assignable A n16) (assignable A n20)
+        (assignable A n0 ) (assignable A n5 ) (assignable A n10) (assignable A n15) (assignable A n20)
         ;; Numbers assignable to B
-        (assignable B n1 ) (assignable B n5 ) (assignable B n9 ) (assignable B n13)
-        (assignable B n17)
+        (assignable B n1 ) (assignable B n6 ) (assignable B n11) (assignable B n16)
         ;; Numbers assignable to C
-        (assignable C n2 ) (assignable C n6 ) (assignable C n10) (assignable C n14)
-        (assignable C n18)
+        (assignable C n2 ) (assignable C n7 ) (assignable C n12) (assignable C n17)
         ;; Numbers assignable to D
-        (assignable D n3 ) (assignable D n7 ) (assignable D n11) (assignable D n15)
-        (assignable D n19)
+        (assignable D n3 ) (assignable D n8 ) (assignable D n13) (assignable D n18)
+        ;; Numbers assignable to E
+        (assignable E n4 ) (assignable E n9 ) (assignable E n14) (assignable E n19)
     )
 
     (:init

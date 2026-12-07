@@ -27,7 +27,7 @@
         :worlds (w-info w-not-info)
         :relations
             (A (:forall (?x ?y - world) (?x ?y))
-             A (:forall (?x ?y - world) (?x ?y))
+             B (:forall (?x ?y - world) (?x ?y))
              C (:forall (?x ?y - world) (?x ?y))
              D (:forall (?x ?y - world) (?x ?y)) )
         :labels
